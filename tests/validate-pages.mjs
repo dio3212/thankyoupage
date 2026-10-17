@@ -125,26 +125,43 @@ for (const path of ["index.html", "inperson/index.html", "levelh/index.html", "c
   assert.ok(!/gtag\('config', 'G-JC7428L3DP'/.test(html), `${path} must not config the non-report property`);
 }
 
-// 兩題問卷（2026-10-10 改版）：兩題同時顯示、都必答、同樣的按鈕、一次送出
+// 三題問卷（2026-10-18 改版）：保留 Q1/Q2 語意，新增獨立的本次入口
 const ALL = ["index.html", "inperson/index.html", "levelh/index.html", "consult/index.html", "vip/index.html"];
 for (const path of ALL) {
   const html = await readFile(path, "utf8");
   const count = (s) => html.split(s).length - 1;
   assert.ok(html.includes("第 1 題｜你第一次是從哪裡知道東區德的？"), `${path} Q1 wording changed`);
-  assert.ok(html.includes("第 2 題｜這次決定購買前，哪一個幫你最多？"), `${path} Q2 wording changed`);
-  assert.equal(count('<span class="req">必答</span>'), 2, `${path} both questions must be labelled required`);
-  assert.equal(count('data-q="q1"'), 11, `${path} must have 11 Q1 options`);
-  assert.equal(count('data-q="q2"'), 12, `${path} must have 12 Q2 options`);
+  assert.ok(html.includes("第 2 題｜這次購買，哪邊的內容最吸引你，幫助你決定購買？"), `${path} Q2 wording changed`);
+  assert.equal(count('<span class="req">必答</span>'), 3, `${path} both questions must be labelled required`);
+  assert.equal(count('data-q="q1"'), 12, `${path} must have 12 Q1 options`);
+  assert.equal(count('data-q="q2"'), 15, `${path} must have 15 Q2 options`);
   assert.ok(!html.includes('class="assist-btn"'), `${path} Q2 must use the same .survey-btn as Q1 (equal size)`);
   assert.ok(!html.includes('id="assistBox"'), `${path} old hidden second-question box must be gone`);
   assert.ok(html.includes('id="surveySend" disabled'), `${path} submit must start disabled`);
-  assert.ok(html.includes("var ready = (sent.q1 || chosen.q1) && (sent.q2 || chosen.q2);"), `${path} submit must require both answers`);
-  assert.ok(html.includes("if (!((sent.q1 || chosen.q1) && (sent.q2 || chosen.q2))) return;"), `${path} submit() must also guard both answers (pagehide path)`);
+  assert.ok(html.includes("var ready = (sent.q1 || chosen.q1) && (sent.q2 || chosen.q2) && (sent.q3 || chosen.q3);"), `${path} submit must require both answers`);
+  assert.ok(html.includes("if (!((sent.q1 || chosen.q1) && (sent.q2 || chosen.q2) && (sent.q3 || chosen.q3))) return;"), `${path} submit() must also guard both answers (pagehide path)`);
   assert.ok(html.includes("kind: 'purchase_assist'"), `${path} is missing the Q2 payload kind`);
   assert.ok(!/order_ref[^\n]*trade_no|["']?\btrade_no["']?\s*:/.test(html.slice(html.indexOf("purchase_assist"))), `${path} Q2 payload must not carry trade_no (would hit the webhook branch)`);
+  assert.ok(html.includes("第 3 題｜這次購買，是從哪裡點進這個課程頁面的？"), `${path} Q3 wording changed`);
+  assert.equal(count('data-q="q3"'), 10, `${path} Q3 needs 10 entry options`);
+  assert.ok(html.includes("kind: 'purchase_entry'"), `${path} Q3 requires its own route`);
+  assert.ok(html.includes("j.type === 'purchase_entry'"), `${path} Q3 requires receiver-specific acknowledgement`);
+  assert.ok(html.includes("sendQ3(leaving, settled);"), `${path} must submit Q3`);
+  assert.ok(html.includes("'entry_sent_' + ref()"), `${path} Q3 requires a separate sent key`);
+  assert.ok(!html.includes('data-answer="Meta 廣告"'), `${path} Q1 label is still old`);
+  for (const q of ['q1', 'q2', 'q3']) {
+    assert.ok(html.includes(`data-q="${q}" data-answer="忘記／不確定"`), `${path} ${q} needs uncertainty option`);
+  }
+  assert.ok(!html.includes('assistDetail') && !html.includes('entryDetail'), `${path} must not retain removed text inputs or JS lookups`);
+  assert.ok(!html.includes('p.assist_detail') && !html.includes('p.entry_detail'), `${path} must not send removed free-text fields`);
+  const entryMarkup = html.slice(html.indexOf('id="entryGrid"'), html.indexOf('id="surveySend"'));
+  for (const removed of ['一般結果', 'Google 贊助廣告', '朋友傳來的連結', '直接輸入網址或書籤', '提供的連結', '電子報連結']) {
+    assert.ok(!entryMarkup.includes(removed), `${path} Q3 still contains removed option: ${removed}`);
+  }
+  assert.equal((entryMarkup.match(/class="icon"/g) || []).length, 10, `${path} each Q3 choice needs an icon`);
   // 送出入口與送達處理
   assert.equal(count("function deliverSurvey(payload, cb, leaving)"), 1, `${path} must define deliverSurvey once`);
-  assert.equal(count("deliverSurvey(payload, function (ok, queued)") + count("deliverSurvey(p, function (ok, queued)"), 2, `${path} both questions must submit through deliverSurvey`);
+  assert.equal(count("deliverSurvey(payload, function (ok, queued)") + count("deliverSurvey(p, function (ok, queued)"), 3, `${path} three questions must submit through deliverSurvey`);
   assert.equal(count("navigator.sendBeacon(SURVEY_ENDPOINT"), 1, `${path} must not send outside deliverSurvey (beacon)`);
   assert.equal(count("fetch(SURVEY_ENDPOINT"), 2, `${path} must not send outside deliverSurvey (fetch)`);
   const noCorsAt = html.indexOf("mode: 'no-cors'");
@@ -153,7 +170,7 @@ for (const path of ALL) {
   assert.ok(corsAt > 0, `${path} explicit submit must use a CORS fetch to read the server reply`);
   const corsBlock = html.slice(corsAt, corsAt + 700);
   assert.ok(corsBlock.includes("if (!r.ok) throw new Error('http ' + r.status); return r.json();"), `${path} CORS path must reject non-2xx and parse JSON`);
-  assert.ok(corsBlock.includes("finish(!!j && j.ok === true)"), `${path} CORS path must require an explicit ok:true`);
+  assert.ok(corsBlock.includes("finish(!!j && j.ok === true && (payload.kind !== 'purchase_entry' || j.type === 'purchase_entry'))"), `${path} CORS path must require an explicit ok:true`);
   assert.ok(corsBlock.includes(".catch((e) => { console.warn('survey delivery failed', e); finish(false); })"), `${path} CORS path must map any failure to cb(false)`);
   assert.equal(count("}, 20000);"), 1, `${path} explicit submit needs a 20s timeout`);
   assert.ok(html.includes("typeof AbortController === 'function'"), `${path} timeout must abort the request when AbortController exists`);
@@ -162,14 +179,14 @@ for (const path of ALL) {
   assert.ok(html.includes("if (sent.q1) return next(true);") && html.includes("if (sent.q2) return next(true);"), `${path} must skip a question that was already delivered`);
   assert.ok(html.includes("sendQ1(leaving, settled);") && html.includes("sendQ2(leaving, settled);"), `${path} must send both questions in parallel (serial loses Q2 on page leave)`);
   assert.ok(html.includes("if (bad) { fail(); return; }"), `${path} must allow retry when either question fails`);
-  assert.ok(html.includes("if (chosen.q1 && !sent.q1) { state = 'sending'; sendQ1(true, function () {}); }"), `${path} pagehide must still flush a Q1-only answer`);
+  assert.ok(html.includes("var partial = ['q1', 'q2', 'q3'].filter"), `${path} pagehide must flush any individually selected answer`);
   assert.equal(count("send.addEventListener('click', function () { submit(false); })"), 1, `${path} send button must submit with leaving=false`);
   assert.equal(count("submit(true)"), 1, `${path} only the pagehide flush may submit with leaving=true`);
   assert.ok(html.includes("if (state !== 'idle') return;"), `${path} submit must be guarded against repeat sends`);
   // 重整不再重送：只有伺服器回 ok:true 才寫旗標，排入佇列不算
   assert.ok(html.includes("'survey_sent_' + ref()") && html.includes("'assist_sent_' + ref()"), `${path} must remember sent flags per order`);
   assert.equal(count("cb(true, true)"), 2, `${path} both beacon paths must report queued=true`);
-  assert.equal(count("!queued) { try { localStorage.setItem("), 2, `${path} flags must not be written for a queued delivery`);
+  assert.equal(count("!queued) { try { localStorage.setItem("), 3, `${path} flags must not be written for a queued delivery`);
   assert.ok(html.includes("if (n >= 20) break;") && html.includes("out[k.slice(0, 60)] = v.slice(0, 300)"), `${path} survey URL params must be capped`);
   assert.ok(!/addEventListener\('visibilitychange'/.test(html), `${path} must not auto-submit on tab switch`);
   assert.equal(count("addEventListener('pagehide'"), 1, `${path} must keep exactly one pagehide flush`);

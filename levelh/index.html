@@ -177,7 +177,6 @@
   .q-label .req { color: var(--gold); font-size: 12px; font-weight: 600; margin-left: 6px; }
   .survey-submit { width: 100%; margin-top: 18px; background: var(--gold); color: var(--dark); border: 0; border-radius: 10px; padding: 13px 14px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .survey-submit:disabled { opacity: 0.35; cursor: default; }
-  .survey-detail { display: block; width: 100%; margin-top: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: var(--white); border-radius: 10px; padding: 10px 12px; font-size: 13px; font-family: inherit; }
   .assist-box { display: none; margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(255,255,255,0.15); }
   .assist-box.show { display: block; }
   .assist-box h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--white); }
@@ -497,40 +496,57 @@ window.dioGaPurchaseBackup(new URLSearchParams(window.location.search).get('trad
 
   <!-- SURVEY（2026-10-10：兩題同時顯示、都必答、一次送出）-->
   <div class="survey-section fade-up fade-up-d1" id="surveyBox">
-    <h3>幫我一個忙｜兩題都點一下就好</h3>
-    <p class="survey-sub">你的答案會幫我很大的忙。兩題都選好後，按最下面的「送出」。</p>
+    <h3>幫我一個忙｜三題都點一下就好</h3>
+    <p class="survey-sub">你的答案會幫我很大的忙。三題都選好後，按最下面的「送出」。</p>
     <div id="surveyForm">
       <div class="q-label">第 1 題｜你第一次是從哪裡知道東區德的？<span class="req">必答</span></div>
       <div class="survey-grid" id="surveyGrid">
         <button type="button" class="survey-btn" data-q="q1" data-answer="Threads" aria-pressed="false"><span class="icon">🧵</span>Threads</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="YouTube" aria-pressed="false"><span class="icon">🎬</span>YouTube</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="Instagram" aria-pressed="false"><span class="icon">📷</span>Instagram</button>
-        <button type="button" class="survey-btn" data-q="q1" data-answer="Facebook" aria-pressed="false"><span class="icon">📘</span>Facebook</button>
+        <button type="button" class="survey-btn" data-q="q1" data-answer="Facebook" aria-pressed="false"><span class="icon">📘</span>Facebook 貼文</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="Email 電子報" aria-pressed="false"><span class="icon">📧</span>Email 電子報</button>
-        <button type="button" class="survey-btn" data-q="q1" data-answer="Meta 廣告" aria-pressed="false"><span class="icon">💰</span>Meta 廣告</button>
+        <button type="button" class="survey-btn" data-q="q1" data-answer="FB IG 贊助廣告" aria-pressed="false"><span class="icon" aria-hidden="true">$</span>FB / IG 贊助廣告</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="朋友介紹" aria-pressed="false"><span class="icon">👥</span>朋友介紹</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="Podcast / 媒體" aria-pressed="false"><span class="icon">🎙️</span>Podcast / 媒體</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="Google 搜尋" aria-pressed="false"><span class="icon">🔍</span>Google 搜尋</button>
-        <button type="button" class="survey-btn" data-q="q1" data-answer="ChatGPT / AI 問答" aria-pressed="false"><span class="icon">🤖</span>ChatGPT / AI 問答</button>
+        <button type="button" class="survey-btn" data-q="q1" data-answer="ChatGPT / AI 問答" aria-pressed="false"><span class="icon">🤖</span>ChatGPT / AI</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="其他" aria-pressed="false"><span class="icon">✨</span>其他</button>
+        <button type="button" class="survey-btn" data-q="q1" data-answer="忘記／不確定" aria-pressed="false">忘記／不確定</button>
       </div>
-      <div class="q-label">第 2 題｜這次決定購買前，哪一個幫你最多？<span class="req">必答</span></div>
-      <p class="survey-sub">可以跟第 1 題一樣，也可以不一樣。</p>
+      <div class="q-label">第 2 題｜這次購買，哪邊的內容最吸引你，幫助你決定購買？<span class="req">必答</span></div>
+      <p class="survey-sub">選最有幫助的一項。</p>
       <div class="survey-grid" id="assistGrid">
         <button type="button" class="survey-btn" data-q="q2" data-answer="部落格文章" aria-pressed="false"><span class="icon">📝</span>部落格文章</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="Google 搜尋" aria-pressed="false"><span class="icon">🔍</span>Google 搜尋</button>
-        <button type="button" class="survey-btn" data-q="q2" data-answer="ChatGPT / AI 問答" aria-pressed="false"><span class="icon">🤖</span>ChatGPT / AI 問答</button>
+        <button type="button" class="survey-btn" data-q="q2" data-answer="ChatGPT / AI 問答" aria-pressed="false"><span class="icon">🤖</span>ChatGPT / AI</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="Email 電子報" aria-pressed="false"><span class="icon">📧</span>Email 電子報</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="Threads" aria-pressed="false"><span class="icon">🧵</span>Threads</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="YouTube" aria-pressed="false"><span class="icon">🎬</span>YouTube</button>
-        <button type="button" class="survey-btn" data-q="q2" data-answer="Facebook" aria-pressed="false"><span class="icon">📘</span>Facebook</button>
+        <button type="button" class="survey-btn" data-q="q2" data-answer="Facebook" aria-pressed="false"><span class="icon">📘</span>Facebook 貼文</button>
+        <button type="button" class="survey-btn" data-q="q2" data-answer="Instagram 一般貼文" aria-pressed="false">Instagram 貼文</button>
+        <button type="button" class="survey-btn" data-q="q2" data-answer="FB IG 贊助廣告" aria-pressed="false"><span class="icon" aria-hidden="true">$</span>FB / IG 贊助廣告</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="直播" aria-pressed="false"><span class="icon">📺</span>直播</button>
-        <button type="button" class="survey-btn" data-q="q2" data-answer="課程介紹頁或免費試看" aria-pressed="false"><span class="icon">🎓</span>課程介紹頁或免費試看</button>
-        <button type="button" class="survey-btn" data-q="q2" data-answer="學員見證或朋友推薦" aria-pressed="false"><span class="icon">👥</span>學員見證或朋友推薦</button>
+        <button type="button" class="survey-btn" data-q="q2" data-answer="課程介紹頁或免費試看" aria-pressed="false"><span class="icon">🎓</span>課程頁／試看</button>
+        <button type="button" class="survey-btn" data-q="q2" data-answer="學員見證或朋友推薦" aria-pressed="false"><span class="icon">👥</span>見證／朋友推薦</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="一對一諮詢" aria-pressed="false"><span class="icon">💬</span>一對一諮詢</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="其他" aria-pressed="false"><span class="icon">✨</span>其他</button>
+        <button type="button" class="survey-btn" data-q="q2" data-answer="忘記／不確定" aria-pressed="false">忘記／不確定</button>
       </div>
-      <input type="text" class="survey-detail" id="assistDetail" maxlength="300" placeholder="如果是搜尋或問 AI，還記得打了什麼嗎？也可以貼文章網址（選填）">
+      <div class="q-label">第 3 題｜這次購買，是從哪裡點進這個課程頁面的？<span class="req">必答</span></div>
+      <p class="survey-sub">選最後點進課程頁的來源。</p>
+      <div class="survey-grid" id="entryGrid">
+        <button type="button" class="survey-btn" data-q="q3" data-answer="Google 搜尋結果" aria-pressed="false"><span class="icon" aria-hidden="true">🔍</span>Google 搜尋結果</button>
+        <button type="button" class="survey-btn" data-q="q3" data-answer="FB IG 贊助廣告" aria-pressed="false"><span class="icon" aria-hidden="true">$</span>FB / IG 贊助廣告</button>
+        <button type="button" class="survey-btn" data-q="q3" data-answer="Threads" aria-pressed="false"><span class="icon" aria-hidden="true">🧵</span>Threads</button>
+        <button type="button" class="survey-btn" data-q="q3" data-answer="Facebook／Instagram 一般貼文" aria-pressed="false"><span class="icon" aria-hidden="true">📱</span>FB / IG 一般貼文</button>
+        <button type="button" class="survey-btn" data-q="q3" data-answer="YouTube" aria-pressed="false"><span class="icon" aria-hidden="true">🎬</span>YouTube</button>
+        <button type="button" class="survey-btn" data-q="q3" data-answer="Email 電子報" aria-pressed="false"><span class="icon" aria-hidden="true">📧</span>Email 電子報</button>
+        <button type="button" class="survey-btn" data-q="q3" data-answer="ChatGPT / AI" aria-pressed="false"><span class="icon" aria-hidden="true">🤖</span>ChatGPT / AI</button>
+        <button type="button" class="survey-btn" data-q="q3" data-answer="官網其他頁面" aria-pressed="false"><span class="icon" aria-hidden="true">🌐</span>官網其他頁面</button>
+        <button type="button" class="survey-btn" data-q="q3" data-answer="其他" aria-pressed="false"><span class="icon" aria-hidden="true">✨</span>其他</button>
+        <button type="button" class="survey-btn" data-q="q3" data-answer="忘記／不確定" aria-pressed="false"><span class="icon" aria-hidden="true">❓</span>忘記／不確定</button>
+      </div>
       <button type="button" class="survey-submit" id="surveySend" disabled>送出</button>
       <div class="form-error" id="surveyError" role="alert">沒有送出成功，請確認網路後再按一次「送出」。</div>
       <div class="form-status" id="surveyStatus" role="status" aria-live="polite">送出中…</div>
@@ -632,24 +648,23 @@ function deliverSurvey(payload, cb, leaving) {
   try {
     fetch(SURVEY_ENDPOINT, { method: 'POST', mode: 'cors', keepalive: true, headers: headers, body: body, signal: ctl ? ctl.signal : undefined })
       .then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then((j) => finish(!!j && j.ok === true))
+      .then((j) => finish(!!j && j.ok === true && (payload.kind !== 'purchase_entry' || j.type === 'purchase_entry')))
       .catch((e) => { console.warn('survey delivery failed', e); finish(false); });
   } catch (e) { console.warn('fetch failed', e); finish(false); }
 }
 
-// ===== 第一題＋第二題：兩題同時顯示、都必答、一次送出（2026-10-10 改版）=====
-// 第 1 題＝第一次從哪裡知道東區德（payload 維持舊格式，寫「回應」分頁「答案」欄）；第 2 題＝這次購買前最有幫助（kind=purchase_assist，寫「購前助攻」分頁）。
-// 兩題都選了「送出」才亮；先送第 1 題，成功才送第 2 題；任一題失敗只重送沒成功的那題，已成功的不重送。
-// 補充文字欄仍是選填，只跟著第 2 題送。兩題都選了卻沒按送出就離開頁面，pagehide 補送一次（sendBeacon，只保證交給瀏覽器）。
+// ===== 第一題＋第二題＋第三題：三題同時顯示、都必答、一次送出（2026-10-18 改版）=====
+// 第 1 題沿用「回應」，第 2 題沿用「購前助攻」，第 3 題使用獨立 purchase_entry 接收分支。
+// 三題並行送出，僅重試未確認的答案。pagehide 補送已選答案，佇列成功不寫永久送達旗標。
 (function () {
   var box = document.getElementById('surveyBox');
   if (!box) return;
   var PAGE = 'thank-you-inperson-course-levelh';
-  var chosen = {q1: '', q2: ''};
-  var sent = {q1: false, q2: false};
+  var chosen = {q1: '', q2: '', q3: ''};
+  var sent = {q1: false, q2: false, q3: false};
+  var deliveryBatch = 0;
   var state = 'idle';   // idle → sending → done；只有 idle 可以送出，失敗退回 idle
   var send = document.getElementById('surveySend');
-  var input = document.getElementById('assistDetail');
   var errEl = document.getElementById('surveyError');
   var stEl = document.getElementById('surveyStatus');
   function ref() {
@@ -658,19 +673,21 @@ function deliverSurvey(payload, cb, leaving) {
   }
   var key1 = ref() ? 'survey_sent_' + ref() : '';
   var key2 = ref() ? 'assist_sent_' + ref() : '';
+  var key3 = ref() ? 'entry_sent_' + ref() : '';
   try {
     if (key1 && localStorage.getItem(key1)) sent.q1 = true;
     if (key2 && localStorage.getItem(key2)) sent.q2 = true;
+    if (key3 && localStorage.getItem(key3)) sent.q3 = true;
   } catch (e) {}
   function finishAll() {
     state = 'done';
     document.getElementById('surveyForm').style.display = 'none';
     document.getElementById('surveyThanks').classList.add('show');
   }
-  if (sent.q1 && sent.q2) finishAll();
+  if (sent.q1 && sent.q2 && sent.q3) finishAll();
 
   function refresh() {
-    var ready = (sent.q1 || chosen.q1) && (sent.q2 || chosen.q2);
+    var ready = (sent.q1 || chosen.q1) && (sent.q2 || chosen.q2) && (sent.q3 || chosen.q3);
     send.disabled = !ready || state !== 'idle';
   }
 
@@ -687,41 +704,54 @@ function deliverSurvey(payload, cb, leaving) {
 
   function sendQ1(leaving, next) {
     if (sent.q1) return next(true);
-    var payload = {answer: chosen.q1, url_params: urlParams(), referrer: document.referrer || '', user_agent: navigator.userAgent, page: PAGE, timestamp: new Date().toISOString()};
+    var payload = {answer: chosen.q1, url_params: urlParams(), referrer: document.referrer || '', user_agent: navigator.userAgent, page: PAGE, timestamp: new Date().toISOString(), survey_v: '4'};
     deliverSurvey(payload, function (ok, queued) {
-      if (ok) { sent.q1 = true; if (key1 && !queued) { try { localStorage.setItem(key1, '1'); } catch (e) {} } }
-      next(ok);
+      if (ok && !queued) { sent.q1 = true; if (key1 && !queued) { try { localStorage.setItem(key1, '1'); } catch (e) {} } }
+      next(ok, queued);
     }, leaving);
   }
   function sendQ2(leaving, next) {
     if (sent.q2) return next(true);
-    var p = {kind: 'purchase_assist', page: PAGE, order_ref: ref(), survey_v: '3', user_agent: navigator.userAgent, assist_answer: chosen.q2};
-    var v = (input.value || '').trim();
-    if (v) p.assist_detail = v.slice(0, 300);
+    var p = {kind: 'purchase_assist', page: PAGE, order_ref: ref(), survey_v: '4', user_agent: navigator.userAgent, assist_answer: chosen.q2};
     deliverSurvey(p, function (ok, queued) {
-      if (ok) { sent.q2 = true; if (key2 && !queued) { try { localStorage.setItem(key2, '1'); } catch (e) {} } }
-      next(ok);
+      if (ok && !queued) { sent.q2 = true; if (key2 && !queued) { try { localStorage.setItem(key2, '1'); } catch (e) {} } }
+      next(ok, queued);
+    }, leaving);
+  }
+
+  function sendQ3(leaving, next) {
+    if (sent.q3) return next(true);
+    var p = {kind: 'purchase_entry', page: PAGE, order_ref: ref(), survey_v: '4', user_agent: navigator.userAgent, entry_answer: chosen.q3};
+    deliverSurvey(p, function (ok, queued) {
+      if (ok && !queued) { sent.q3 = true; if (key3 && !queued) { try { localStorage.setItem(key3, '1'); } catch (e) {} } }
+      next(ok, queued);
     }, leaving);
   }
 
   function submit(leaving) {
     if (state !== 'idle') return;
-    if (!((sent.q1 || chosen.q1) && (sent.q2 || chosen.q2))) return;
+    if (!((sent.q1 || chosen.q1) && (sent.q2 || chosen.q2) && (sent.q3 || chosen.q3))) return;
+    var thisBatch = ++deliveryBatch;
     state = 'sending';
     send.disabled = true;
     errEl.classList.remove('show');
     stEl.classList.add('show');
-    // 兩題並行送（Codex 複審：串行會在離頁時漏掉第 2 題）；兩題都回來才判成敗，失敗只重送沒成功的那題
-    var pend = 2, bad = false;
-    function settled(ok) {
+    // 三題並行送；全部回來才判成敗，失敗只重送沒確認的題目
+    var pend = 3, bad = false;
+    function settled(ok, queued) {
+      if (thisBatch !== deliveryBatch) return;
       if (!ok) bad = true;
       if (--pend > 0) return;
       if (bad) { fail(); return; }
       stEl.classList.remove('show');
-      finishAll();
+      if (sent.q1 && sent.q2 && sent.q3) { finishAll(); return; }
+      // 排入離頁佇列尚未確認送達；返回時仍可重試。
+      state = 'idle';
+      refresh();
     }
     sendQ1(leaving, settled);
     sendQ2(leaving, settled);
+    sendQ3(leaving, settled);
   }
   function fail() {
     state = 'idle';
@@ -744,14 +774,32 @@ function deliverSurvey(payload, cb, leaving) {
       refresh();
     });
   });
+  box.querySelectorAll('.survey-btn').forEach(function (btn) {
+    if (sent[btn.dataset.q]) btn.disabled = true;
+  });
   send.addEventListener('click', function () { submit(false); });
-  // 只掛 pagehide，不掛 visibilitychange：補充欄要人貼搜尋詞或文章網址，買家本來就會切到別的分頁去複製，
-  // 把切分頁當成離開會把半填的答案送出並鎖死。
-  // 離頁補送：兩題都選了就整份送；只選了第 1 題也把第 1 題送出，避免必答門檻讓只答一題的人完全沒有紀錄
+  // 只在離頁時補送，切換分頁不鎖定答案。
+  // 離頁補送：三題都選了就整份送；只答部分題目時，分別補送已選但尚未確認的答案
   window.addEventListener('pagehide', function () {
     if (state !== 'idle') return;
-    if ((sent.q1 || chosen.q1) && (sent.q2 || chosen.q2)) { submit(true); return; }
-    if (chosen.q1 && !sent.q1) { state = 'sending'; sendQ1(true, function () {}); }
+    if ((sent.q1 || chosen.q1) && (sent.q2 || chosen.q2) && (sent.q3 || chosen.q3)) { submit(true); return; }
+    var partial = ['q1', 'q2', 'q3'].filter(function (q) { return chosen[q] && !sent[q]; });
+    if (!partial.length) return;
+    state = 'sending';
+    var partialBatch = ++deliveryBatch;
+    var pendingPartial = partial.length;
+    partial.forEach(function (q) {
+      ({q1: sendQ1, q2: sendQ2, q3: sendQ3})[q](true, function () {
+        if (--pendingPartial === 0 && partialBatch === deliveryBatch) { state = 'idle'; refresh(); }
+      });
+    });
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted || state === 'done') return;
+    deliveryBatch++;
+    state = 'idle';
+    stEl.classList.remove('show');
+    refresh();
   });
   refresh();
 })();

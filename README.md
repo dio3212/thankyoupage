@@ -23,10 +23,12 @@ deduplication.
   number. It is deliberately not a native `purchase`: this page lives on another
   domain (different client ID), where `transaction_id` de-duplication is not
   guaranteed. Reports reconcile it against the payment source of truth.
-- Captures a one-click attribution survey and an optional second question. The
-  second question is submitted as a single payload (selection and free text
-  together) and, when the URL carries a valid order number, at most once per
-  order per browser.
+- Captures three required answers: first discovery, purchase influence, and the
+  link used to enter the course page this time. Each includes an uncertainty
+  option. Q2/Q3 are selection-only, without free-text inputs. Q1/Q2 retain their original destinations; Q3 needs the staged receiver
+  extension in [backend/README.md](backend/README.md) deployed first.
+- Each question is sent in parallel with independent retry and per-order
+  confirmation flags. Existing two-question completions can still answer Q3.
 - Button submits use a CORS `fetch` and only report success when the Apps Script
   endpoint answers `{"ok":true}`; network errors, timeouts (20 s), non-2xx, non-JSON
   replies and `ok:false` show a retry prompt. Leaving the page (`pagehide`) falls
@@ -93,8 +95,9 @@ Node.js 20 or newer is recommended.
 npm test
 ```
 
-The test suite checks the two production pages for the attribution and
-reliability safeguards that are easiest to break during copy changes. GitHub
+The test suite checks all five production pages for the attribution and
+reliability safeguards, three-question form state and payloads, and the staged
+Q3 receiver using isolated services. GitHub
 Actions runs the same checks for every push and pull request.
 
 ## Privacy and security
