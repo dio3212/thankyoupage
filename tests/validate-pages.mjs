@@ -16,9 +16,11 @@ const pages = [
   },
   {
     path: "levelh/index.html",
+    // Level H：2026-11-01 起價格有 9,600／9,000／8,000 等多種實收，瀏覽器端拿不到實收金額，
+    // 同 vip 頁交給伺服器端 CAPI（金額取訂單實收）
     pageName: "thank-you-inperson-course-levelh",
-    contentId: "levelh",
-    browserPurchase: true,
+    contentId: null,
+    browserPurchase: false,
   },
   {
     // 諮詢頁刻意沒有瀏覽器 Meta Purchase（金額走 Teachify 端與 webhook CAPI，不在這頁認金額），

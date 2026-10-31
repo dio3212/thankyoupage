@@ -414,18 +414,10 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '863573241308280');
 fbq('track', 'PageView');
-// 實體課感謝頁 = 已購課，fire Purchase 事件給 Meta 廣告優化用
-// Purchase 只在 URL 帶 tradeNo 時發，eventID=tradeNo 供 Meta 與伺服器端 CAPI 事件去重（2026-07-14 改）
-// 沒 tradeNo 不發：伺服器端（Teachify webhook → CAPI）必送，瀏覽器端重複發只會灌水
-// localStorage 防同一訂單重整頁面重複觸發
-(function(){
-  var tn = new URLSearchParams(window.location.search).get('tradeNo') || '';
-  if (!tn || tn.charAt(0) === '{') return;
-  var k = 'fb_purchase_fired_' + tn;
-  try { if (localStorage.getItem(k)) return; } catch(e){}
-  fbq('track', 'Purchase', {currency: 'TWD', value: 8600, content_name: 'Inperson Course Humor Confidence', content_type: 'product', content_ids: ['levelh']}, {eventID: tn});
-  try { localStorage.setItem(k, '1'); } catch(e){}
-})();
+// Level H 感謝頁不發瀏覽器端 Purchase（2026-11-01）：頁面拿不到實收金額，寫死 8600 會在 11/1 恢復 9,600、
+// 電子報碼折後 9,000 時報錯，且同 event_id 去重時可能蓋掉對的金額。
+// 購買事件由伺服器端 CAPI 送（teachify_webhook/meta_capi.py，金額取訂單實收，event_id=trade_no）。
+// vip 感謝頁同樣做法。
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=863573241308280&ev=PageView&noscript=1"/></noscript>
