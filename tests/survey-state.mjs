@@ -15,7 +15,8 @@ function form(html, {saved = {}, beacon = false} = {}) {
       setAttribute() {}, addEventListener(name, fn) {this.handlers[name] = fn;}};
   }
   const buttons = [...html.matchAll(/data-q="(q[123])" data-answer="([^"]+)"/g)].map(m => el({q:m[1],answer:m[2]}));
-  const nodes = Object.fromEntries(['surveyBox','surveyForm','surveyThanks','surveySend','surveyError','surveyStatus'].map(id => [id,el()]));
+  const nodes = Object.fromEntries(['surveyBox','surveyForm','aiDetail','aiDetailInput','surveyThanks','surveySend','surveyError','surveyStatus'].map(id => [id,el()]));
+  nodes.aiDetail.hidden = true; nodes.aiDetailInput.value = '';
   nodes.surveyBox.querySelectorAll = selector => {
     const group = selector.match(/data-q="(q[123])"/);
     return group ? buttons.filter(b => b.dataset.q === group[1]) : buttons;
@@ -85,6 +86,32 @@ for (const path of pages) {
     f.choose('q3');f.send();assert.equal(f.requests.length,1);
     await f.respond(p=>p.kind==='purchase_entry');
     assert.equal(f.nodes.surveyForm.style.display,'none');
+  }
+  {
+    // 2026-12-21：只有點到 AI 選項且有填字，Q3 才多送 entry_detail
+    const AI3='ChatGPT / AI';
+    let f=form(html);
+    assert.equal(f.nodes.aiDetail.hidden,true,'AI input starts hidden');
+    f.choose('q1');f.choose('q2');f.choose('q3','Google 搜尋結果');
+    assert.equal(f.nodes.aiDetail.hidden,true,'no AI answer, no input');
+    f.nodes.aiDetailInput.value='should not be sent';f.send();
+    assert.equal('entry_detail' in f.requests.find(p=>p.kind==='purchase_entry'),false);
+    f=form(html);
+    f.choose('q1','ChatGPT / AI 問答');f.choose('q2');f.choose('q3','Google 搜尋結果');
+    assert.equal(f.nodes.aiDetail.hidden,false,'AI on Q1 shows the input');
+    f.nodes.aiDetailInput.value='  台北有沒有教即興表達的課  ';f.send();
+    assert.equal(f.requests.find(p=>p.kind==='purchase_entry').entry_detail,'台北有沒有教即興表達的課');
+    assert.equal('entry_detail' in f.requests.find(p=>p.kind==='purchase_assist'),false);
+    assert.equal('entry_detail' in f.requests.find(p=>!!p.answer),false);
+    f=form(html);
+    f.choose('q1');f.choose('q2');f.choose('q3',AI3);
+    assert.equal(f.nodes.aiDetail.hidden,false);
+    f.send();assert.equal('entry_detail' in f.requests.find(p=>p.kind==='purchase_entry'),false,'empty text sends nothing');
+    f=form(html);
+    f.choose('q3',AI3);f.nodes.aiDetailInput.value='x'.repeat(500);f.choose('q1');f.choose('q2');f.send();
+    assert.equal(f.requests.find(p=>p.kind==='purchase_entry').entry_detail.length,300);
+    f=form(html,{saved:{['entry_sent_'+order]:'1'}});
+    f.choose('q1','ChatGPT / AI 問答');assert.equal(f.nodes.aiDetail.hidden,true,'Q3 already confirmed, input stays hidden');
   }
   for (const q of ['q1','q2','q3']) {
     const f=form(html,{beacon:true});f.choose(q);f.leave();

@@ -155,7 +155,11 @@ for (const path of ALL) {
     assert.ok(html.includes(`data-q="${q}" data-answer="忘記／不確定"`), `${path} ${q} needs uncertainty option`);
   }
   assert.ok(!html.includes('assistDetail') && !html.includes('entryDetail'), `${path} must not retain removed text inputs or JS lookups`);
-  assert.ok(!html.includes('p.assist_detail') && !html.includes('p.entry_detail'), `${path} must not send removed free-text fields`);
+  assert.ok(!html.includes('p.assist_detail'), `${path} must not send removed assist free-text field`);
+  // 2026-12-21：entry_detail 只准在 AI 選項顯示輸入框、且有填字時送出
+  assert.equal((html.match(/p\.entry_detail/g) || []).length, 1, `${path} entry_detail must be set exactly once`);
+  assert.ok(html.includes("if (aiText) p.entry_detail = aiText;") && html.includes("aiBox.hidden ? ''"), `${path} entry_detail must be guarded by visibility and non-empty text`);
+  assert.ok(html.includes('AI 搜尋（ChatGPT、Gemini、Perplexity、Claude 等）') && html.includes('data-answer="ChatGPT / AI 問答"') && html.includes('data-answer="ChatGPT / AI"'), `${path} AI button label changed but stored values must stay`);
   const entryMarkup = html.slice(html.indexOf('id="entryGrid"'), html.indexOf('id="surveySend"'));
   for (const removed of ['一般結果', 'Google 贊助廣告', '朋友傳來的連結', '直接輸入網址或書籤', '提供的連結', '電子報連結']) {
     assert.ok(!entryMarkup.includes(removed), `${path} Q3 still contains removed option: ${removed}`);

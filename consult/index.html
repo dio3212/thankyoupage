@@ -231,6 +231,14 @@
   .assist-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: var(--white); font-size: 13px; font-weight: 500; padding: 10px 12px; border-radius: 10px; cursor: pointer; transition: all 0.15s; text-align: left; font-family: inherit; }
   .assist-btn:hover { background: rgba(242,169,0,0.12); border-color: var(--gold); }
   .assist-btn:disabled { cursor: default; opacity: 0.3; }
+  .survey-grid { grid-auto-flow: dense; }
+  .survey-btn.wide { grid-column: 1 / -1; }
+  .ai-detail { margin-top: 14px; }
+  .ai-detail[hidden] { display: none; }
+  .ai-detail label { display: block; font-size: 14px; margin-bottom: 8px; color: var(--white); }
+  .ai-detail input { width: 100%; box-sizing: border-box; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: var(--white); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+  .ai-detail input::placeholder { color: var(--gray); }
+  .ai-detail input:disabled { opacity: 0.4; }
   .assist-detail { display: flex; gap: 8px; margin-top: 12px; }
   .assist-detail input { flex: 1; min-width: 0; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: var(--white); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
   .assist-detail input::placeholder { color: var(--gray); }
@@ -454,7 +462,7 @@ window.dioGaPurchaseBackup(new URLSearchParams(window.location.search).get('trad
         <button type="button" class="survey-btn" data-q="q1" data-answer="朋友介紹" aria-pressed="false"><span class="icon">👥</span>朋友介紹</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="Podcast / 媒體" aria-pressed="false"><span class="icon">🎙️</span>Podcast / 媒體</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="Google 搜尋" aria-pressed="false"><span class="icon">🔍</span>Google 搜尋</button>
-        <button type="button" class="survey-btn" data-q="q1" data-answer="ChatGPT / AI 問答" aria-pressed="false"><span class="icon">🤖</span>ChatGPT / AI</button>
+        <button type="button" class="survey-btn wide" data-q="q1" data-answer="ChatGPT / AI 問答" aria-pressed="false"><span class="icon">🤖</span>AI 搜尋（ChatGPT、Gemini、Perplexity、Claude 等）</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="其他" aria-pressed="false"><span class="icon">✨</span>其他</button>
         <button type="button" class="survey-btn" data-q="q1" data-answer="忘記／不確定" aria-pressed="false">忘記／不確定</button>
       </div>
@@ -463,7 +471,7 @@ window.dioGaPurchaseBackup(new URLSearchParams(window.location.search).get('trad
       <div class="survey-grid" id="assistGrid">
         <button type="button" class="survey-btn" data-q="q2" data-answer="部落格文章" aria-pressed="false"><span class="icon">📝</span>部落格文章</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="Google 搜尋" aria-pressed="false"><span class="icon">🔍</span>Google 搜尋</button>
-        <button type="button" class="survey-btn" data-q="q2" data-answer="ChatGPT / AI 問答" aria-pressed="false"><span class="icon">🤖</span>ChatGPT / AI</button>
+        <button type="button" class="survey-btn wide" data-q="q2" data-answer="ChatGPT / AI 問答" aria-pressed="false"><span class="icon">🤖</span>AI 搜尋（ChatGPT、Gemini、Perplexity、Claude 等）</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="Email 電子報" aria-pressed="false"><span class="icon">📧</span>Email 電子報</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="Threads" aria-pressed="false"><span class="icon">🧵</span>Threads</button>
         <button type="button" class="survey-btn" data-q="q2" data-answer="YouTube" aria-pressed="false"><span class="icon">🎬</span>YouTube</button>
@@ -486,10 +494,14 @@ window.dioGaPurchaseBackup(new URLSearchParams(window.location.search).get('trad
         <button type="button" class="survey-btn" data-q="q3" data-answer="Facebook／Instagram 一般貼文" aria-pressed="false"><span class="icon" aria-hidden="true">📱</span>FB / IG 一般貼文</button>
         <button type="button" class="survey-btn" data-q="q3" data-answer="YouTube" aria-pressed="false"><span class="icon" aria-hidden="true">🎬</span>YouTube</button>
         <button type="button" class="survey-btn" data-q="q3" data-answer="Email 電子報" aria-pressed="false"><span class="icon" aria-hidden="true">📧</span>Email 電子報</button>
-        <button type="button" class="survey-btn" data-q="q3" data-answer="ChatGPT / AI" aria-pressed="false"><span class="icon" aria-hidden="true">🤖</span>ChatGPT / AI</button>
+        <button type="button" class="survey-btn wide" data-q="q3" data-answer="ChatGPT / AI" aria-pressed="false"><span class="icon" aria-hidden="true">🤖</span>AI 搜尋（ChatGPT、Gemini、Perplexity、Claude 等）</button>
         <button type="button" class="survey-btn" data-q="q3" data-answer="官網其他頁面" aria-pressed="false"><span class="icon" aria-hidden="true">🌐</span>官網其他頁面</button>
         <button type="button" class="survey-btn" data-q="q3" data-answer="其他" aria-pressed="false"><span class="icon" aria-hidden="true">✨</span>其他</button>
         <button type="button" class="survey-btn" data-q="q3" data-answer="忘記／不確定" aria-pressed="false"><span class="icon" aria-hidden="true">❓</span>忘記／不確定</button>
+      </div>
+      <div class="ai-detail" id="aiDetail" hidden>
+        <label for="aiDetailInput">你當時問 AI 的那句話，可以貼在這裡（選填）</label>
+        <input type="text" id="aiDetailInput" maxlength="300" placeholder="例如：台北有沒有教即興表達的課" autocomplete="off">
       </div>
       <button type="button" class="survey-submit" id="surveySend" disabled>送出</button>
       <div class="form-error" id="surveyError" role="alert">沒有送出成功，請確認網路後再按一次「送出」。</div>
@@ -576,6 +588,11 @@ function deliverSurvey(payload, cb, leaving) {
   var send = document.getElementById('surveySend');
   var errEl = document.getElementById('surveyError');
   var stEl = document.getElementById('surveyStatus');
+  var aiBox = document.getElementById('aiDetail');
+  var aiInput = document.getElementById('aiDetailInput');
+  var AI_ANSWERS = ['ChatGPT / AI 問答', 'ChatGPT / AI'];
+  function aiPicked() { return AI_ANSWERS.indexOf(chosen.q1) >= 0 || AI_ANSWERS.indexOf(chosen.q2) >= 0 || AI_ANSWERS.indexOf(chosen.q3) >= 0; }
+  function syncAiDetail() { aiBox.hidden = !(aiPicked() && !sent.q3); }
   function ref() {
     var t = new URLSearchParams(window.location.search).get('tradeNo') || '';
     return /^DIO[0-9A-F]{17}$/.test(t) ? t : '';
@@ -631,6 +648,9 @@ function deliverSurvey(payload, cb, leaving) {
   function sendQ3(leaving, next) {
     if (sent.q3) return next(true);
     var p = {kind: 'purchase_entry', page: PAGE, order_ref: ref(), survey_v: '4', user_agent: navigator.userAgent, entry_answer: chosen.q3};
+    // 2026-12-21：只有點到 AI 選項且有填字才送 entry_detail（寫入「課程頁入口」補充說明，後端上限 300 字）
+    var aiText = aiBox.hidden ? '' : aiInput.value.trim().slice(0, 300);
+    if (aiText) p.entry_detail = aiText;
     deliverSurvey(p, function (ok, queued) {
       if (ok && !queued) { sent.q3 = true; if (key3 && !queued) { try { localStorage.setItem(key3, '1'); } catch (e) {} } }
       next(ok, queued);
@@ -680,12 +700,14 @@ function deliverSurvey(payload, cb, leaving) {
         b.classList.toggle('selected', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+      syncAiDetail();
       refresh();
     });
   });
   box.querySelectorAll('.survey-btn').forEach(function (btn) {
     if (sent[btn.dataset.q]) btn.disabled = true;
   });
+  if (sent.q3) aiInput.disabled = true;
   send.addEventListener('click', function () { submit(false); });
   // 只在離頁時補送，切換分頁不鎖定答案。
   // 離頁補送：三題都選了就整份送；只答部分題目時，分別補送已選但尚未確認的答案
